@@ -258,11 +258,12 @@ of complete quant-algorithm will be written.
 validation, thus qualifying as a complete working quant algorithm.
     d. 4 "submit-button" at the bottom of algorithm-snippet area that allows user to submit the snippet to the 
 quant-cash server so that it can later be used for full algorithm construction
-    e. 4 "save-button" next to each code snippet area that allows user to save the codes 
+    e. "save-button" at the bottom of the page that allows user to save the codes 
 they have written to the browser so that when they come back later they can continue.
     f. 4 "validate-button" for each snippet that allows user to go through 1) syntax-check,
-       2) short sample-backtest before finally submitting the algorithm.** 
-    
+       2) short sample-backtest before finally submitting the algorithm. 
+    g. For the whole algorithm and for each algorithm-snippet area, title and description
+       input area is provided.** 
 ```
 
 **Story 1.** 
@@ -334,7 +335,7 @@ Scenario:
 
 **Story 2.** 
 
-**Feature**: Save algorithm-snippet codes
+**Feature**: Save algorithm codes
 
 **Actors:** Customer (quant engineer)
 
@@ -400,7 +401,7 @@ Scenario 3:
 
 **Story 3.** 
 
-**Feature**: Cancel writing algorithm-snippet codes
+**Feature**: Cancel writing algorithm
 
 **Actors:** Customer (quant engineer)
 
@@ -509,8 +510,28 @@ Background:
     And is on 'code-writing' page
     (case 1)
     And has previously written some codes into the code-input area for 'select-candidate' that doesn't 
+    provoke an error
 		(case 2)
-    And has previously written some codes into the code-input 
+    And has previously written some codes into the code-input area for 'select-candidate' that 
+    provoke errors.
+
+Scenario (case1): 
+		Given that the user code consists of correct output type (Pandas Dataframe) of data
+pointed at the pre-given return variable, no undefined variable other than those included in 
+QuantCash namespace variables that matches scope of "select-candidate' (such as "universe"), and 
+no other source of errors such as syntax error, value error, type error and so on
+		When the customer hits 'validate-button'
+		Then Loading gif shows up until the validation procedure ends
+		Then a message saying "Validation Success" shows up under the code-input area.
+		And 'submit-button' will be activated
+
+Scenario (case2):
+		Given that the user code contains source or error including but not limited to syntax
+error, value error and type error
+		When the customer hits 'validate-button' 
+		Then Loading gif shows up until the validation procedure ends
+		Then a message saying "Validation Failure" shows up under the code-input area
+		And 'submit-button' stays deactivated
 ```
 
 **Story 5.**
@@ -524,14 +545,45 @@ Background:
 **Scenario:** 
 
 ```
-
+i. Customer hits 'submit-button' after validation succeeded
+ii. When the submission completes, message saying "Submission Success" shows up under the 
+submit-button. 
 ```
 
-코드 테스트 버튼 ⇒ 코드 테스트 진행, 테스트 통과 해야지만 저장 가능 (User want/needs to validate his/her algo before register.
+**Preconditions:** 
 
-- type checking: function input type, function name, variable name, function return type 다 적절히 annotation
-- 등록 버튼(submit)
-    - disable when the code is not validated, or edited after validation
+```
+User has completed validation and submit-button is activated
+```
+
+**Exceptional Case:**
+
+```
+If server doesn't respond or responds with invalid http code
+Then pop-up alert that says "Cannot submit for now. 
+please try again later" appears.
+
+If any one of algorithm snippet size exceeds 65,535 characters (max size for mysql text)
+Then pop-up alert that says "Too much codes: Cannot submit" appears.
+```
+
+**Acceptance Tests:**
+
+```
+Feature: Submit the algorithm snippet
+	As a quant engineer who's finished validation for the algorithm-snippet code I've written,
+	I want to submit the code so that I can use it for complete algorithm implementation later.
+
+Background:
+		Given the customer has logged in
+    And is on 'code-writing' page
+    And has previously completed code validation successfully
+
+Scenario:
+		When user hits the submit button 
+		Then message saying "Submission Success" shows up under the submit-button after successful upload to the server.
+```
+
 
 Future Stories
 
