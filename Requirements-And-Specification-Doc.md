@@ -16,8 +16,8 @@
 The target customers of QuantCash are quant algorithm developers who develop quant algorithms from their ideas, but lack developing tools, testing tools, and datasets. These developers will use datasets and coding template of Quant Cash to develop algorithms, and evaluate it by backtesting and daily testing with the automatic testing tools of of Quant Cash.
 
 ## Competitive Landscape
-![comp landscape](https://user-images.githubusercontent.com/54811538/96330737-9d952900-1092-11eb-88c9-9a310e5e2526.png)
-
+![comp landscape](https://user-images.githubusercontent.com/54811538/96330737-9d952900-1092-11eb-88c9-9a310e5e2526.png)   
+Most similar services only provide limited development tools, and user friendlyness is rarely found. Support for external datasets is rarely found feature that supports universality and openness of algorithm developments. Especially, support for optimization using Bayesian optimization is a unique but very helpful feature, increasing profit rate with less effort.
 
 ## User Stories
 
@@ -532,6 +532,39 @@ Background:
 - type checking: function input type, function name, variable name, function return type 다 적절히 annotation
 - 등록 버튼(submit)
     - disable when the code is not validated, or edited after validation
+
+Future Stories
+
+- Story: User wants to check the performance of submitted algorithms.
+
+    Feature: Compute and show transaction log and profit rate of user's algorithm by date
+
+    Sprint: 3
+
+- Story: User wants to share datasets and code snippets.
+
+    Feature: Let users to upload datasets and code snippets, sharing them publicly
+
+    Sprint: 3
+
+- Story: User wants to search for datasets and code snippets
+
+    Feature: Let users to search datasets and code snippets by name, and import it to their code.
+
+    Sprint: 3
+
+- Story: User wants to import and use dataset and code snippets in their algorithms
+
+    Feature: Let users to search datasets and code snippets by name, and import it to their code.
+
+    Sprint: 4
+
+- Story: User will get their algorithms optimized
+
+    Feature: Backend server will automatically optimize user's written algorithm using Bayesian optimization
+
+    Sprint: 5
+
 
 ---
 
