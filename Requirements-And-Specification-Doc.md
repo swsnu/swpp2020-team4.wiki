@@ -1,1 +1,542 @@
-,
+# QuantCash requirements and specification document
+
+2020-10-16 version 1.0
+
+## Project Abstract 1
+
+-상준: 개발자만 사용자고, 소비자가 사라져서 생태계보다는 integrated develop/test environment 가 될듯
+
+⇒ Quant Cash is an ecosystem for quant algorithm developers and consumers to develop, test, and share quant algorithms. It provides an integrated development and test environment for quant algorithm developers. It provides users with datasets, automated backtesting (testing algorithm against past stock data), testing algorithm's performance against every day's stock market data. Developed algorithms can be shared to other users, so that they can develop even better algorithms on top of it. Datasets that can be used by algorithms can be added by users, and it can also be shared to other developers.
+
+## Document Revision History
+
+- Rev. 1.00. 2020-10-16 
+- Initial version
+
+## Customers
+
+The target customers of QuantCash are quant algorithm developers who develop quant algorithms from their ideas, but lack developing tools, testing tools, and datasets. These developers will use datasets and coding template of Quant Cash to develop algorithms, and evaluate it by backtesting and daily testing with the automatic testing tools of of Quant Cash.
+
+## Competitive Landscape
+
+
+
+## User Stories
+
+### Landing Page
+
+Page Overview
+
+```
+**Landing Page contains
+		a. Upper menu bar which contains Login button, Sign up button, and Leaderboard button
+		b. Several sections, including but not limited to the following
+			- Service introduction
+			- Today's selected algorithm**
+```
+
+Story1
+
+**Feature**:  Menu
+
+**Actors**: User
+
+**Sprint**: 2nd
+
+**Precondition**: Nothing
+
+**Scenario**:
+
+```
+1. There are login button, sign up button, and leaderboard button on langding page.
+2. When user clicks login button
+	 Then login page opens
+3. When user clicks sign up button
+	 Then sign up page opens
+4. When user clicks leaderboard button
+	 Then leaderboard page opens
+```
+
+**Exception**: Nothing
+
+**Acceptance test**:
+
+```
+Feature: Redirects to other pages
+
+Scenario 1:
+Given user is on landing page
+User presses login button
+Then user should be on login page
+
+Scenario 2:
+User presses sign up button
+Then user should be on sign up page
+
+Scenario 3:
+User presses leaderboard button
+Then user should be on leaderboard page
+```
+
+### **Login Page**
+
+Story1
+
+**Feature**: Login
+
+**Actors**: User
+
+**Sprint**: 2nd
+
+**Precondition**: User signed up so is a member of QuantCash
+
+**Scenario**:
+
+```
+1. There is a login button on the navigation bar of landing page.
+2. When user clicks a login button,
+3. Then a login page opens which contains
+	‘email input’,
+	‘password input’,
+	‘confirm button’,
+	‘sign up button’,
+	and ‘find password button’.
+4. When the user enters his email and password and clicks confirm button,
+5. Then the user should be logged in and redirected to the dashboard.
+6. Or when the user clicks sign up button,
+7. Then the user should be redirected to sign up page.
+```
+
+**Exception**:
+
+```
+When email and password is not valid, then open an alert window.
+```
+
+**Acceptance test**:
+
+```
+Scenario1:
+Given user is on landing page
+When user presses log in button
+Then user should be on login page
+And there are
+email input box,
+password input box,
+confirm button,
+and find password button
+When user enters his own email and password
+And click confirm button
+Then user should be logged in 
+And redirected to his dashboard page
+
+Scenario2:
+When user is on log in page
+Then user presses sign up button
+Then user should be redirected to sign up page
+```
+
+### Sign up Page
+
+Story1
+
+**Feature**: Sign up
+
+**Actors**: Users
+
+**Sprint**: 2nd
+
+**Precondition**: Nothing
+
+**Scenario**:
+
+```
+1. There is a sign up button on the navigation bar of landing page
+2. When the user clicks a sign up button
+3. Then a sign up page opens which contains
+‘name input’
+‘email input’
+‘password input’
+‘confirm button’
+4. When the user enters his name, email and password and click confirm button
+5. Then the user should be redirected to email confirmation page
+6. When the user confirm his email
+7. Then the user should be a member of QuantCash and redirected to login page.
+```
+
+**Exceptions**:
+
+```
+(1) When any of input areas are empty, open alert window.
+(1) When entered email exists already, open alert window.
+```
+
+**Acceptance test**:
+
+```
+Given user is on landing page
+When user presses sign up button
+Then user should be on sign up page
+And there are
+name input box
+email input box
+password input box
+confirm button
+When user enters his name, email and password
+And clicks confirm button
+Then user should be redirected to email confirmation page
+Then user confirms his email
+Then user should be a member of Quantcash and redirected to login page
+```
+
+### Dashboard Page
+
+Page Overview
+
+```
+**Dashboard Page contains 
+		a. Upper Nav-bar that is consistent throughout whole logged-in section
+		b. Several sections, including but not limited to the following
+       - List of backtest progress/result of submitted algorithms
+       - List of current performance of submitted algorithms (TBD)
+       - TBD**
+```
+
+Story1
+
+**Feature:** User checks submited algorithm's backtest progress/result
+
+**Actors:** User
+
+**Sprint:** 2nd
+
+**Precondition:** User successfully submited an algorithm before, automatically starting to backtest it.
+
+**Scenario:**
+
+```
+1. User logins.
+2. User clicks Dashboard Button to move to dashboard page.
+3. User sees a list of submitted algorithms from a certain section of dashboard page.
+4. User can select one item from the list by clicking it.
+5. User then can see the current progress of algorithm's backtest (ETA)
+6. User can see test result if selected algorithm has successfully completed backtest.
+7. Test result includes profit rate and Maximum Drop Down of the algorithm.
+```
+
+**Exceptions:**
+
+```
+(1) If the user is not logged in, button to dashboard page will not be shown
+(2) If not logged in user opens dashboard page, user be redirected to landing page.
+(3) If selected algorithm's backtest failed, the error message will be shown instead.
+```
+
+**Acceptance Test:**
+
+```
+When user clicks Dashboard button, user will be redirected to dashboard page.
+In one section of dashboard, user will see complete list of submitted algorithms.
+The list should show algorithms' name, submitted time, and result/progress of test.
+By clicking any item on the list, user can see more detailed information.
+If the algorithm's backtesting succeeded, MDD and profit rate should be shown.
+If the algorithm's backtesting failed, error message should be shown.
+```
+
+### Code-Writing Page
+
+Page Overview
+
+```
+**Code-Writing Page contains 
+		a. Upper Nav-bar that is consistent throughout whole logged-in section
+		b. 4 Code Snippet areas in which algorithm codes that corresponds to each element 
+of complete quant-algorithm will be written. 
+       - "Select-Candidate-Stocks" code snippet area
+       - "Decide-What-To-Buy" code snippet area
+       - "Decide-When-To-Buy" code snippet area
+       - "Decide-Amount" code snippet area
+    c. 1 "valid-sign" at the bottom that visually notifies all 4 snippets have passed 
+validation, thus qualifying as a complete working quant algorithm.
+    d. 4 "submit-button" at the bottom of algorithm-snippet area that allows user to submit the snippet to the 
+quant-cash server so that it can later be used for full algorithm construction
+    e. 4 "save-button" next to each code snippet area that allows user to save the codes 
+they have written to the browser so that when they come back later they can continue.
+    f. 4 "validate-button" for each snippet that allows user to go through 1) syntax-check,
+       2) short sample-backtest before finally submitting the algorithm.** 
+    
+```
+
+**Story 1.** 
+
+**Feature**: Write algorithm-snippet codes
+
+**Actors:** Customer (quant engineer)
+
+**Sprint:** 2nd
+
+**Scenario:** 
+
+```
+i. When user enters 'code-writing page', 
+then user can see the following components regarding snippet area 'select-candidate-stocks':
+    a. input field for the code
+			- Annotation explaining QuantCash namespace variables provided in the scope of 
+given snippet are provided at the top of the input field
+      - Annotation explaining the input and output of each namespace variables are provided
+at the top of the input field.
+    b. save button next to the snippet area
+    c. validate button next to the snippet area
+ii. When user starts writing code in the snippet area with python, then the save button is activated.
+iii. When user starts writing code in the snippet area with python, then the validate button is activated.
+iv. When user starts writing code in the snippet area with python, then written codes are displayed in the code-input field.
+```
+
+**Preconditions:** 
+
+```
+(1) User has signed up before and logged in
+(2) User has selected 'default' option for dataset dropdown on top-left corner
+(3) User has selected 'None' option for snippet import on top-left corner
+(4) User has turned off 'Optimize' option next to 'Select-candidate-stock'
+```
+
+**Exceptional Case:** 
+
+```
+WHEN pre-given return variable is deleted
+THEN 'validate-button' is deactivated
+AND red warning message saying 'the input does not return valid variable' is displayed
+below the code input area.
+```
+
+**Acceptance Tests:**
+
+```
+Feature: Write algorithm-snippet codes
+		As a quant engineer
+    I want to write code for any one of algorithm snippet that adds up to a quant algorithm
+Background:
+		Given the customer has logged in
+    And is on 'code-writing' page
+    And has turned off optimize toggle in case of writing codes for 'select-candidate-stock' snippet
+		And has selected 'None' option for snippet import dropdown
+		And has selected 'Default' option for dataset option
+		And return variable pre-given is not deleted
+Scenario: 
+		When the customer clicks and input python codes in any one of 4 algorithm-snippet area
+		Then the input code should appear in the code input area
+		And 'save-button' is activated
+		And 'validate-button' is activated
+Scenario:
+		When the customer delete previously written input so that the length of input is zero
+		Then the 'save-button' is deactivated
+    And 'validate-button' is deactivated
+```
+
+**Story 2.** 
+
+**Feature**: Save algorithm-snippet codes
+
+**Actors:** Customer (quant engineer)
+
+**Sprint:** 2nd
+
+**Scenario:** 
+
+```
+i. When user presses save-button,
+	 Then the input code written so far is saved in the browser
+ii.When the code is saved, 
+	 Then 'save-button' is disabled until new input is added
+iii.When the code is saved,
+   Then a green message 'successfully saved' appears at the bottom of the code-input area.
+iv. When user closes and reopens the browser window and navigate to 'code-writing' page, 
+   Then code-input area for corresponding algorithm-snippet is filled with the saved user code.
+```
+
+**Preconditions:** 
+
+```
+(1) User has previously written code into code-input area for corresponding algorithm-snippet
+```
+
+**Exceptional Case:**
+
+```
+WHEN user saves the input code in incognito mode
+THEN page cannot load the saved input after user reopens and navigate to the page. 
+
+WHEN user manually types "localStorage.clear()" in the browser console after saving
+THEN page cannot load the saved input after user reopens and navigate to the page.
+```
+
+**Acceptance Tests:**
+
+```
+Feature: Save algorithm-snippet codes
+		As a quant engineer who've put in effort writing codes in 'code-writing' page,
+    I want to save codes that I've written in the code-input area so that I can continue on
+from where I left off later.
+
+Background:
+		Given the customer has logged in
+    And is on 'code-writing' page
+    And has previously written some codes into the code-input area
+
+Scenario 1: 
+		When the customer types "print('Hello world')" in the code-input area and hits save-button 
+below the algorithm-snippet area
+		Then the save button should turn green and deactivated
+
+Scenario 2:
+		When the customer leaves the page or turn off the browser window after performing above action
+and navigate back to 'code-writing' page
+		Then code line "print('Hello world')" is present in corresponding code-input area of the algorithm-snippet area.
+		And the save-button is green and deactivated
+
+Scenario 3:
+		When the customer performs the first scenario and type some additional code "print('Welcome back')"
+		Then the save-button turns grey and activated
+```
+
+**Story 3.** 
+
+**Feature**: Cancel writing algorithm-snippet codes
+
+**Actors:** Customer (quant engineer)
+
+**Sprint:** 2nd
+
+**Scenario:** 
+
+```
+(case 1)
+i. Given that user code is saved and save-button is green & deactivated
+	 When user presses cancel-button,
+	 Then the user should be directed back to 'Dashboard' page
+
+(case 2)
+i.Given that user code is not saved and save-button is grey & unactivated, 
+	 Then confirm window should pop up, with message "The changes will be lost. Will you continue?"
+ii. When user confirms the popup
+		 Then user will be directed back to 'Dashboard' page
+iii. When user cancels the popup
+		Then user will stay on the 'code-writing' page and all the changes will be remained unchanged
+```
+
+**Preconditions:**
+
+```
+case 1: User has made changes to codes since last save
+case 2: User has not made changes to codes since last save
+```
+
+**Exceptional Case:**
+
+```
+WHEN the user manually clicks close button of browser or back button
+THEN the changes will be lost without warning message
+```
+
+**Acceptance Tests:**
+
+```
+Feature: Cancel writing algorithm-snippet codes
+		As a quant engineer who've decided to cancel the work I've been working on,
+    I want to cancel writing the algorithm.
+
+Background:
+		Given the customer has logged in
+    And is on 'code-writing' page
+    (case 1)
+    And has previously written some codes into the code-input area since last save
+		(case 2)
+    And has saved or not written any codes yet
+
+Scenario (case1): 
+		When the customer hits 'cancel-button'
+		Then confirm pop-up shows up with message "The changes will be lost. Will you continue?"
+		Given that user confirms, all changes since last save will be lost and user will be 
+		redirected to 'dashboard' page.
+		Given that user cancels, user stays on the 'code-writing' page and no changes will be
+		lost.		
+
+Scenario (case2):
+		When the customer hits 'cancel-button'
+		Then the customer will be redirected to 'dashboard' page without any warning
+```
+
+**Story 4.** 
+
+**Feature:** Validate the 'Select-Candidate' algorithm snippet 
+
+**Actors:** Customer (quant engineer)
+
+**Sprint:** 2nd
+
+**Scenario:** 
+
+```
+i. Customer hits 'validate-button' after writing codes for 'select-candidate' algorithm-snippet
+ii. Loading gif shows up until validation process at the backend finishes
+iii. (case 1) Given that the code passes validation, text that says "Validation Success"
+shows up under the code-input area.
+     (case 2) Given that the code fails validation, text that says "Validation Failure"
+shows up under the code-input area with error log.
+```
+
+**Preconditions:** 
+
+```
+User has written codes to algorithm-snippet that returns pre-given return value
+```
+
+**Exceptional Case:**
+
+```
+If server doesn't respond within a minute, then pop-up alert that says "Cannot validate for now. 
+please try again later".  
+```
+
+**Acceptance Tests:**
+
+```
+Feature: Validate the 'Select-Candidate' algorithm snippet 
+		As a quant engineer who's ready to submit the written code snippet for 'select-candidate',,
+    I want to validate the code to check for syntax/runtime errors.
+
+Background:
+		Given the customer has logged in
+    And is on 'code-writing' page
+    (case 1)
+    And has previously written some codes into the code-input area for 'select-candidate' that doesn't 
+		(case 2)
+    And has previously written some codes into the code-input 
+```
+
+**Story 5.**
+
+**Feature:** Submit the algorithm snippet
+
+**Actors:** Customer (quant engineer)
+
+**Sprint:** 2nd
+
+**Scenario:** 
+
+```
+
+```
+
+코드 테스트 버튼 ⇒ 코드 테스트 진행, 테스트 통과 해야지만 저장 가능 (User want/needs to validate his/her algo before register.
+
+- type checking: function input type, function name, variable name, function return type 다 적절히 annotation
+- 등록 버튼(submit)
+    - disable when the code is not validated, or edited after validation
+
+---
+
+### UI details
+
+---
