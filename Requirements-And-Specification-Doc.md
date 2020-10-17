@@ -18,7 +18,7 @@
 The target customers of QuantCash are quant algorithm developers who develop quant algorithms from their ideas, but lack developing tools, testing tools, and datasets. These developers will use datasets and coding template of Quant Cash to develop algorithms, and evaluate it by backtesting and daily testing with the automatic testing tools of of Quant Cash.
 
 ## Competitive Landscape
-
+![comp landscape](https://user-images.githubusercontent.com/54811538/96330737-9d952900-1092-11eb-88c9-9a310e5e2526.png)
 
 
 ## User Stories
