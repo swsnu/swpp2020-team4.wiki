@@ -536,4 +536,5 @@ Background:
 ---
 
 ### UI details
+![UI ](https://user-images.githubusercontent.com/54811538/96330973-63c52200-1094-11eb-9f77-91a45543bbe4.jpg)
 ---
