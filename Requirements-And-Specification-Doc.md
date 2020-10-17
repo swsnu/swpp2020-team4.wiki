@@ -4,8 +4,6 @@
 
 ## Project Abstract 1
 
--상준: 개발자만 사용자고, 소비자가 사라져서 생태계보다는 integrated develop/test environment 가 될듯
-
 ⇒ Quant Cash is an ecosystem for quant algorithm developers and consumers to develop, test, and share quant algorithms. It provides an integrated development and test environment for quant algorithm developers. It provides users with datasets, automated backtesting (testing algorithm against past stock data), testing algorithm's performance against every day's stock market data. Developed algorithms can be shared to other users, so that they can develop even better algorithms on top of it. Datasets that can be used by algorithms can be added by users, and it can also be shared to other developers.
 
 ## Document Revision History
