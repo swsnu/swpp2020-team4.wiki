@@ -156,10 +156,10 @@ Story1
 1. There is a sign up button on the landing page
 2. When the user clicks a sign up button
 3. Then a sign up pop-up opens which contains
-‘name input’
-‘email input’
-‘password input’
-‘confirm button’
+        ‘name input’
+        ‘email input’
+        ‘password input’
+        ‘confirm button’
 4. When the user enters his name, email and password and click confirm button
 5. Then the user should be redirected to email confirmation page
 6. When the user confirm his email
@@ -170,7 +170,7 @@ Story1
 
 ```
 (1) When any of input areas are empty, open alert window.
-(1) When entered email exists already, open alert window.
+(2) When entered email exists already, open alert window.
 ```
 
 **Acceptance test**:
@@ -197,8 +197,8 @@ Page Overview
 
 ```
 **Dashboard Page contains 
-		a. Upper Nav-bar that is consistent throughout whole logged-in section
-		b. Several sections, including but not limited to the following
+       a. Upper Nav-bar that is consistent throughout whole logged-in section
+       b. Several sections, including but not limited to the following
        - List of backtest progress/result of submitted algorithms
        - List of current performance of submitted algorithms (TBD)
        - TBD**
@@ -292,22 +292,19 @@ Page Overview
 
 ```
 **Code-Writing Page contains 
-		a. Upper Nav-bar that is consistent throughout whole logged-in section
-		b. 4 Code Snippet tab in which algorithm codes that corresponds to each element of complete quant-algorithm will be written. 
-       - "Select-Candidate-Stocks" code snippet area
-       - "Decide-What-To-Buy" code snippet area
-       - "Decide-When-To-Buy" code snippet area
-       - "Decide-Amount" code snippet area
-    c. 1 "valid-sign" at the bottom that visually notifies all 4 snippets have passed 
-validation, thus qualifying as a complete working quant algorithm.
-    d. 4 "submit-button" at the bottom of algorithm-snippet area that allows user to submit the snippet to the 
-quant-cash server so that it can later be used for full algorithm construction
-    e. "save-button" at the bottom of the page that allows user to save the codes 
-they have written to the browser so that when they come back later they can continue.
-    f. 4 "validate-button" for each snippet that allows user to go through 1) syntax-check,
-       2) short sample-backtest before finally submitting the algorithm. 
-    g. For the whole algorithm and for each algorithm-snippet area, title and description
-       input area is provided.** 
+       a. Upper Nav-bar that is consistent throughout whole logged-in section
+       b. 4 Code Snippet tab in which algorithm codes that corresponds to each element of complete quant-algorithm will be written. 
+       c. four tabs to write code snippets, one for each snippet. Each tab contains
+                - "import-button" to import the ready-made code snippets
+                - code snippet area, which the names are: "Select-Candidate-Stocks", "Decide-What-To-Buy" "Decide-What-To-Sell", "Decide-trade-amount"
+                - "validate-button" at the bottom of the tab that validates the written code is appropriate to be registered in the quant-cash server
+                - "submit-button" at the bottom of the tab that allows user to submit the snippet to the quant-cash server so that it can later be used for full algorithm construction
+       d. "valid-sign" at the bottom that visually notifies all 4 snippets have passed validation, thus qualifying as a complete working quant algorithm.
+       e. "submit-button" at the bottom of algorithm-snippet area that allows user to submit the algorithm to the quant-cash server
+       f. "save-button" at the left of the page that allows user to save the codes they have written to the browser so that when they come back later they can continue.
+       g. "back-button" at the left of the page that allows user to cancel the written code.
+       h. "validate-button" for the algorithm that allows user to go through 1) syntax-check, 2) short sample-backtest before finally submitting the algorithm.
+       i. For the whole algorithm and for each algorithm-snippet area, title and description input area is provided.** 
 ```
 
 **Story 1.** 
