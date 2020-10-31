@@ -104,7 +104,7 @@ Story1
 4. When the user enters his email and password and clicks confirm button,
 5. Then the user should be logged in and redirected to the Leaderboard.
 6. Or when the user clicks sign up button,
-7. Then the user should be redirected to sign up page.
+7. Then the user should see the sign up pop-up.
 ```
 
 **Exception**:
@@ -128,15 +128,15 @@ and find password button
 When user enters his own email and password
 And click confirm button
 Then user should be logged in 
-And redirected to his dashboard page
+And redirected to the leaderboard page
 
 Scenario2:
-When user is on log in page
+When user is on the log in pop-up
 Then user presses sign up button
-Then user should be redirected to sign up page
+Then user should see the sign up pop-up instead
 ```
 
-### Sign up Page
+### Sign up Pop-up
 
 Story1
 
@@ -151,9 +151,9 @@ Story1
 **Scenario**:
 
 ```
-1. There is a sign up button on the navigation bar of landing page
+1. There is a sign up button on the landing page
 2. When the user clicks a sign up button
-3. Then a sign up page opens which contains
+3. Then a sign up pop-up opens which contains
 ‘name input’
 ‘email input’
 ‘password input’
@@ -161,7 +161,7 @@ Story1
 4. When the user enters his name, email and password and click confirm button
 5. Then the user should be redirected to email confirmation page
 6. When the user confirm his email
-7. Then the user should be a member of QuantCash and redirected to login page.
+7. Then the user should be a member of QuantCash and should be redirected to the landing page.
 ```
 
 **Exceptions**:
@@ -176,7 +176,7 @@ Story1
 ```
 Given user is on landing page
 When user presses sign up button
-Then user should be on sign up page
+Then user should see the sign up pop-up
 And there are
 name input box
 email input box
@@ -186,7 +186,7 @@ When user enters his name, email and password
 And clicks confirm button
 Then user should be redirected to email confirmation page
 Then user confirms his email
-Then user should be a member of Quantcash and redirected to login page
+Then user should be a member of Quantcash and should be redirected to the landing page.
 ```
 
 ### Dashboard Page
