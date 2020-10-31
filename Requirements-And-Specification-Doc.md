@@ -293,18 +293,27 @@ Page Overview
 ```
 **Code-Writing Page contains 
        a. Upper Nav-bar that is consistent throughout whole logged-in section
-       b. 4 Code Snippet tab in which algorithm codes that corresponds to each element of complete quant-algorithm will be written. 
+       b. 4 Code Snippet tab in which algorithm codes that corresponds to each element of complete
+          quant-algorithm will be written. 
        c. four tabs to write code snippets, one for each snippet. Each tab contains
                 - "import-button" to import the ready-made code snippets
-                - code snippet area, which the names are: "Select-Candidate-Stocks", "Decide-What-To-Buy" "Decide-What-To-Sell", "Decide-trade-amount"
-                - "validate-button" at the bottom of the tab that validates the written code is appropriate to be registered in the quant-cash server
-                - "submit-button" at the bottom of the tab that allows user to submit the snippet to the quant-cash server so that it can later be used for full algorithm construction
-       d. "valid-sign" at the bottom that visually notifies all 4 snippets have passed validation, thus qualifying as a complete working quant algorithm.
-       e. "submit-button" at the bottom of algorithm-snippet area that allows user to submit the algorithm to the quant-cash server
-       f. "save-button" at the left of the page that allows user to save the codes they have written to the browser so that when they come back later they can continue.
+                - code snippet area, which the names are: "Select-Candidate-Stocks", 
+                  "Decide-What-To-Buy" "Decide-What-To-Sell", "Decide-trade-amount"
+                - "validate-button" at the bottom of the tab that validates the written code is 
+                  appropriate to be registered in the quant-cash server
+                - "submit-button" at the bottom of the tab that allows user to submit the snippet
+                  to the quant-cash server so that it can later be used for full algorithm construction
+       d. "valid-sign" at the bottom that visually notifies all 4 snippets have passed validation,
+          thus qualifying as a complete working quant algorithm.
+       e. "submit-button" at the bottom of algorithm-snippet area that allows user to submit the algorithm
+          to the quant-cash server
+       f. "save-button" at the left of the page that allows user to save the codes they have written to
+          the browser so that when they come back later they can continue.
        g. "back-button" at the left of the page that allows user to cancel the written code.
-       h. "validate-button" for the algorithm that allows user to go through 1) syntax-check, 2) short sample-backtest before finally submitting the algorithm.
-       i. For the whole algorithm and for each algorithm-snippet area, title and description input area is provided.** 
+       h. "validate-button" for the algorithm that allows user to go through 1) syntax-check, 2) short
+          sample-backtest before finally submitting the algorithm.
+       i. For the whole algorithm and for each algorithm-snippet area, title and description input
+          area is provided.** 
 ```
 
 **Story 1.** 
