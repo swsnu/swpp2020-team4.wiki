@@ -217,9 +217,9 @@ Story1
 ```
 1. User logins.
 2. User clicks Dashboard Button to move to dashboard page.
-3. User sees a list of submitted algorithms from a certain section of dashboard page.
-4. User can select one item from the list by clicking it.
-5. User then can see the current progress of algorithm's backtest (ETA)
+3. User sees a list of submitted algorithms from the side-bar of dashboard page.
+4. User can select one item from the list in the side-bar by clicking it.
+5. User then can see the current progress of algorithm's backtest in backtest tab (ETA)
 6. User can see test result if selected algorithm has successfully completed backtest.
 7. Test result includes profit rate and Maximum Drop Down of the algorithm.
 ```
@@ -236,11 +236,52 @@ Story1
 
 ```
 When user clicks Dashboard button, user will be redirected to dashboard page.
-In one section of dashboard, user will see complete list of submitted algorithms.
+In the side-bar, user will see complete list of submitted algorithms.
 The list should show algorithms' name, submitted time, and result/progress of test.
 By clicking any item on the list, user can see more detailed information.
-If the algorithm's backtesting succeeded, MDD and profit rate should be shown.
-If the algorithm's backtesting failed, error message should be shown.
+If the algorithm's backtesting succeeded, MDD and profit rate should be shown in the backtest tab.
+If the algorithm's backtesting failed, error message should be shown in the backtest tab.
+```
+
+Story 2
+
+**Feature:** User checks submitted algorithm's simulation result
+
+**Actors:** User
+
+**Sprint:** 3rd
+
+**Precondition:** User successfully submitted an algorithm before, and the backtest has succeeded.
+
+**Scenario:**
+
+```
+1. User logins.
+2. User clicks Dashboard Button to move to dashboard page.
+3. User sees a list of submitted algorithms from the side-bar of dashboard page.
+4. User can select one item from the list in the side-bar by clicking it.
+5. User then can see the current progress of algorithm's simulation in simulation tab.
+6. User can see the accumulated result of daily simulation if selected algorithm has successfully completed backtest.
+7. Simulation result includes daily profit rate.
+```
+
+**Exceptions:**
+
+```
+(1) If the user is not logged in, button to dashboard page will not be shown
+(2) If not logged in user opens dashboard page, user be redirected to landing page.
+(3) If selected algorithm's backtest failed, the error message will be shown instead.
+```
+
+**Acceptance Test:**
+
+```
+When user clicks Dashboard button, user will be redirected to dashboard page.
+In the side-bar, user will see complete list of submitted algorithms.
+The list should show algorithms' name, submitted time, and result/progress of test.
+By clicking any item on the list, user can see more detailed information.
+If the algorithm's backtesting succeeded, the accumulated simulation result from the submission date to yesterday should be shown in the simulation tab.
+If the algorithm's backtesting failed, error message should be shown in the simulation tab.
 ```
 
 ### Code-Writing Page
