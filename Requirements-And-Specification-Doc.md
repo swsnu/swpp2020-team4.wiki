@@ -1,13 +1,14 @@
 # QuantCash requirements and specification document
 
 2020-10-16 version 1.0
-
+2020-10-31 version 1.1
 ## Project Abstract 1
 
 ⇒ Quant Cash is an ecosystem for quant algorithm developers and consumers to develop, test, and share quant algorithms. It provides an integrated development and test environment for quant algorithm developers. It provides users with datasets, automated backtesting (testing algorithm against past stock data), testing algorithm's performance against every day's stock market data. Developed algorithms can be shared to other users, so that they can develop even better algorithms on top of it. Datasets that can be used by algorithms can be added by users, and it can also be shared to other developers.
 
 ## Document Revision History
 
+- Rev. 1.10. 2020-10-31 - Change in UI design, and corresponding user stories.
 - Rev. 1.00. 2020-10-16 
 - Initial version
 
@@ -27,8 +28,9 @@ Page Overview
 
 ```
 **Landing Page contains
-		a. Upper menu bar which contains Login button, Sign up button, and Leaderboard button
-		b. Several sections, including but not limited to the following
+		a. Upper menu bar which contains Leaderboard button
+                b. Login button and Signup button.
+		c. Several sections, including but not limited to the following
 			- Service introduction
 			- Today's selected algorithm**
 ```
@@ -48,10 +50,10 @@ Story1
 ```
 1. There are login button, sign up button, and leaderboard button on langding page.
 2. When user clicks login button
-	 Then login page opens
+	 Then login pop-up opens
 3. When user clicks sign up button
-	 Then sign up page opens
-4. When user clicks leaderboard button
+	 Then sign up pop-up opens
+4. When user clicks leaderboard button in upper bar,
 	 Then leaderboard page opens
 ```
 
@@ -65,18 +67,18 @@ Feature: Redirects to other pages
 Scenario 1:
 Given user is on landing page
 User presses login button
-Then user should be on login page
+Then user should see the login pop-up
 
 Scenario 2:
 User presses sign up button
-Then user should be on sign up page
+Then user should see the sign up pop-up
 
 Scenario 3:
 User presses leaderboard button
 Then user should be on leaderboard page
 ```
 
-### **Login Page**
+### **Login Pop-up**
 
 Story1
 
@@ -91,16 +93,16 @@ Story1
 **Scenario**:
 
 ```
-1. There is a login button on the navigation bar of landing page.
+1. There is a login button on the landing page.
 2. When user clicks a login button,
-3. Then a login page opens which contains
+3. Then a login pop-up opens which contains
 	‘email input’,
 	‘password input’,
 	‘confirm button’,
 	‘sign up button’,
 	and ‘find password button’.
 4. When the user enters his email and password and clicks confirm button,
-5. Then the user should be logged in and redirected to the dashboard.
+5. Then the user should be logged in and redirected to the Leaderboard.
 6. Or when the user clicks sign up button,
 7. Then the user should be redirected to sign up page.
 ```
@@ -117,7 +119,7 @@ When email and password is not valid, then open an alert window.
 Scenario1:
 Given user is on landing page
 When user presses log in button
-Then user should be on login page
+Then user should see the log in pop-up
 And there are
 email input box,
 password input box,
