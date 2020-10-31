@@ -1,7 +1,9 @@
 # QuantCash requirements and specification document
 
 2020-10-16 version 1.0
+
 2020-10-31 version 1.1
+
 ## Project Abstract 1
 
 ⇒ Quant Cash is an ecosystem for quant algorithm developers and consumers to develop, test, and share quant algorithms. It provides an integrated development and test environment for quant algorithm developers. It provides users with datasets, automated backtesting (testing algorithm against past stock data), testing algorithm's performance against every day's stock market data. Developed algorithms can be shared to other users, so that they can develop even better algorithms on top of it. Datasets that can be used by algorithms can be added by users, and it can also be shared to other developers.
@@ -291,8 +293,7 @@ Page Overview
 ```
 **Code-Writing Page contains 
 		a. Upper Nav-bar that is consistent throughout whole logged-in section
-		b. 4 Code Snippet areas in which algorithm codes that corresponds to each element 
-of complete quant-algorithm will be written. 
+		b. 4 Code Snippet tab in which algorithm codes that corresponds to each element of complete quant-algorithm will be written. 
        - "Select-Candidate-Stocks" code snippet area
        - "Decide-What-To-Buy" code snippet area
        - "Decide-When-To-Buy" code snippet area
