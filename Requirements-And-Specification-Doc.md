@@ -327,18 +327,18 @@ Page Overview
 **Scenario:** 
 
 ```
-i. When user enters 'code-writing page', 
-then user can see the following components regarding snippet area 'select-candidate-stocks':
-    a. input field for the code
-			- Annotation explaining QuantCash namespace variables provided in the scope of 
-given snippet are provided at the top of the input field
-      - Annotation explaining the input and output of each namespace variables are provided
-at the top of the input field.
-    b. save button next to the snippet area
-    c. validate button next to the snippet area
-ii. When user starts writing code in the snippet area with python, then the save button is activated.
-iii. When user starts writing code in the snippet area with python, then the validate button is activated.
+i. When user enters 'code-writing page', then user can see the following components regarding snippet tab 'select-candidate-stocks':
+    a. "input-field" for the code
+         - Annotation explaining QuantCash namespace variables provided in the scope of given snippet are provided at the top of the input field
+         - Annotation explaining the input and output of each namespace variables are provided at the top of the input field.
+    b. "validate-button" below to the snippet area to test the single snippet.
+    c. "submit-button" below to the snippet area to submit the snippet.
+ii. When user starts writing code in the snippet area with python, then the "save-button" is activated.
+iii. When user starts writing code in the snippet area with python, then the "validate-button" of the snippet is activated.
 iv. When user starts writing code in the snippet area with python, then written codes are displayed in the code-input field.
+v. When user clicks on the "validate-button" of the snippet, then the validation test begins.
+vi. When the validation of the snippet has succeeded, the "submit-button" of the snippet is activated.
+vii. When all four snippets is validated, the "submit-button" of the algorithm is activated.
 ```
 
 **Preconditions:** 
