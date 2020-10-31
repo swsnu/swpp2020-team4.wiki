@@ -1,1 +1,1 @@
-.
+https://github.com/swsnu/swpp2020-team4/files/5468800/Design_and_Planning.pdf
