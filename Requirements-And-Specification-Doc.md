@@ -10,6 +10,7 @@
 
 ## Document Revision History
 
+- Rev. 1.1.1. 2020-11-03 - Some more change in user stories
 - Rev. 1.1.0. 2020-10-31 - Change in UI design, and corresponding user stories.
 - Rev. 1.0.0. 2020-10-16 
 - Initial version
@@ -327,18 +328,18 @@ Page Overview
 **Scenario:** 
 
 ```
-i. When user enters 'code-writing page', then user can see the following components regarding snippet tab 'select-candidate-stocks':
+1. When user enters 'code-writing page', then user can see the following components regarding snippet tab 'select-candidate-stocks':
     a. "input-field" for the code
          - Annotation explaining QuantCash namespace variables provided in the scope of given snippet are provided at the top of the input field
          - Annotation explaining the input and output of each namespace variables are provided at the top of the input field.
-    b. "validate-button" below to the snippet area to test the single snippet.
-    c. "submit-button" below to the snippet area to submit the snippet.
-ii. When user starts writing code in the snippet area with python, then the "save-button" is activated.
-iii. When user starts writing code in the snippet area with python, then the "validate-button" of the snippet is activated.
-iv. When user starts writing code in the snippet area with python, then written codes are displayed in the code-input field.
-v. When user clicks on the "validate-button" of the snippet, then the validation test begins.
-vi. When the validation of the snippet has succeeded, the "submit-button" of the snippet is activated.
-vii. When all four snippets is validated, the "submit-button" of the algorithm is activated.
+    b. "validate-button" below to the snippet "input-field" to test the single snippet.
+    c. "submit-button" below to the snippet "input-field" to submit the snippet.
+2. When user starts writing code in the snippet "input-field" with python, then the "save-button" is activated.
+3. When user starts writing code in the snippet "input-field" with python, then the "validate-button" of the snippet is activated.
+4. When user starts writing code in the snippet "input-field" with python, then written codes are displayed in the code-input field.
+5. When user clicks on the "validate-button" of the snippet, then the validation test begins.
+6. When the validation of the snippet has succeeded, the "submit-button" of the snippet is activated.
+7. When all four snippets is validated, the "submit-button" of the algorithm is activated.
 ```
 
 **Preconditions:** 
@@ -363,15 +364,14 @@ below the code input area.
 
 ```
 Feature: Write algorithm-snippet codes
-		As a quant engineer
-    I want to write code for any one of algorithm snippet that adds up to a quant algorithm
+As a quant engineer, I want to write code for any one of algorithm snippet that adds up to a quant algorithm
 Background:
-		Given the customer has logged in
+    Given the customer has logged in
     And is on 'code-writing' page
     And has turned off optimize toggle in case of writing codes for 'select-candidate-stock' snippet
-		And has selected 'None' option for snippet import dropdown
-		And has selected 'Default' option for dataset option
-		And return variable pre-given is not deleted
+    And has selected 'None' option for snippet import dropdown
+    And has selected 'Default' option for dataset option
+    And return variable pre-given is not deleted
 Scenario: 
 		When the customer clicks and input python codes in any one of 4 algorithm-snippet area
 		Then the input code should appear in the code input area
