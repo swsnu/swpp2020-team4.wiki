@@ -10,8 +10,8 @@
 
 ## Document Revision History
 
-- Rev. 1.10. 2020-10-31 - Change in UI design, and corresponding user stories.
-- Rev. 1.00. 2020-10-16 
+- Rev. 1.1.0. 2020-10-31 - Change in UI design, and corresponding user stories.
+- Rev. 1.0.0. 2020-10-16 
 - Initial version
 
 ## Customers
