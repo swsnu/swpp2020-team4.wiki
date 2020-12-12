@@ -1,8 +1,11 @@
 # QuantCash requirements and specification document
 
 2020-10-16 version 1.0
+
 2020-10-31 version 1.1
+
 2020-11-03 version 1.1.1
+
 2020-12-12 version 1.1.2
 
 ## Project Abstract 1
