@@ -10,6 +10,7 @@
 
 ## Document Revision History
 
+- Rev. 1.1.2. 2020-12-12 - More change in user stories
 - Rev. 1.1.1. 2020-11-03 - Some more change in user stories
 - Rev. 1.1.0. 2020-10-31 - Change in UI design, and corresponding user stories.
 - Rev. 1.0.0. 2020-10-16 
@@ -99,21 +100,17 @@ Story1
 1. There is a login button on the landing page.
 2. When user clicks a login button,
 3. Then a login pop-up opens which contains
-	‘email input’,
+	‘username input’,
 	‘password input’,
-	‘confirm button’,
-	‘sign up button’,
-	and ‘find password button’.
-4. When the user enters his email and password and clicks confirm button,
-5. Then the user should be logged in and redirected to the Leaderboard.
-6. Or when the user clicks sign up button,
-7. Then the user should see the sign up pop-up.
+	and ‘confirm button’,
+4. When the user enters his username and password and clicks confirm button,
+5. Then the user should be logged in.
 ```
 
 **Exception**:
 
 ```
-When email and password is not valid, then open an alert window.
+When username and password is not valid, then open an alert window.
 ```
 
 **Acceptance test**:
@@ -124,19 +121,12 @@ Given user is on landing page
 When user presses log in button
 Then user should see the log in pop-up
 And there are
-email input box,
+username input box,
 password input box,
-confirm button,
-and find password button
-When user enters his own email and password
+and confirm button
+When user enters his own username and password
 And click confirm button
 Then user should be logged in 
-And redirected to the leaderboard page
-
-Scenario2:
-When user is on the log in pop-up
-Then user presses sign up button
-Then user should see the sign up pop-up instead
 ```
 
 ### Sign up Pop-up
@@ -162,9 +152,7 @@ Story1
         ‘password input’
         ‘confirm button’
 4. When the user enters his name, email and password and click confirm button
-5. Then the user should be redirected to email confirmation page
-6. When the user confirm his email
-7. Then the user should be a member of QuantCash and should be redirected to the landing page.
+5. Then the user should be a member of QuantCash and should be redirected to the landing page.
 ```
 
 **Exceptions**:
@@ -187,8 +175,6 @@ password input box
 confirm button
 When user enters his name, email and password
 And clicks confirm button
-Then user should be redirected to email confirmation page
-Then user confirms his email
 Then user should be a member of Quantcash and should be redirected to the landing page.
 ```
 
@@ -346,9 +332,8 @@ Page Overview
 
 ```
 (1) User has signed up before and logged in
-(2) User has selected 'default' option for dataset dropdown on top-left corner
-(3) User has selected 'None' option for snippet import on top-left corner
-(4) User has turned off 'Optimize' option next to 'Select-candidate-stock'
+(2) User has selected 'None' option for snippet import on bottom-left corner
+(3) User has turned off 'Optimize' option next to 'Select-candidate-stock'
 ```
 
 **Exceptional Case:** 
@@ -370,7 +355,6 @@ Background:
     And is on 'code-writing' page
     And has turned off optimize toggle in case of writing codes for 'select-candidate-stock' snippet
     And has selected 'None' option for snippet import dropdown
-    And has selected 'Default' option for dataset option
     And return variable pre-given is not deleted
 Scenario: 
 		When the customer clicks and input python codes in any one of 4 algorithm-snippet area
@@ -400,8 +384,10 @@ ii.When the code is saved,
 	 Then 'save-button' is disabled until new input is added
 iii.When the code is saved,
    Then a green message 'successfully saved' appears at the bottom of the code-input area.
-iv. When user closes and reopens the browser window and navigate to 'code-writing' page, 
+iv. When user presses 'resume-button' from 'saved-algo' tab on 'Manage' page,
+   Then user is redirected to 'code-writing' page,
    Then code-input area for corresponding algorithm-snippet is filled with the saved user code.
+
 ```
 
 **Preconditions:** 
@@ -463,13 +449,13 @@ Scenario 3:
 (case 1)
 i. Given that user code is saved and save-button is green & deactivated
 	 When user presses cancel-button,
-	 Then the user should be directed back to 'Dashboard' page
+	 Then the user should be directed back to 'Manage' page
 
 (case 2)
 i.Given that user code is not saved and save-button is grey & unactivated, 
 	 Then confirm window should pop up, with message "The changes will be lost. Will you continue?"
 ii. When user confirms the popup
-		 Then user will be directed back to 'Dashboard' page
+		 Then user will be directed back to 'Manage' page
 iii. When user cancels the popup
 		Then user will stay on the 'code-writing' page and all the changes will be remained unchanged
 ```
@@ -507,13 +493,13 @@ Scenario (case1):
 		When the customer hits 'cancel-button'
 		Then confirm pop-up shows up with message "The changes will be lost. Will you continue?"
 		Given that user confirms, all changes since last save will be lost and user will be 
-		redirected to 'dashboard' page.
+		redirected to 'Manage' page.
 		Given that user cancels, user stays on the 'code-writing' page and no changes will be
 		lost.		
 
 Scenario (case2):
 		When the customer hits 'cancel-button'
-		Then the customer will be redirected to 'dashboard' page without any warning
+		Then the customer will be redirected to 'Manage' page without any warning
 ```
 
 **Story 4.** 
@@ -643,19 +629,13 @@ Future Stories
 
     Sprint: 3
 
-- Story: User wants to share datasets and code snippets.
+- Story: User wants to search for code snippets
 
-    Feature: Let users to upload datasets and code snippets, sharing them publicly
-
-    Sprint: 3
-
-- Story: User wants to search for datasets and code snippets
-
-    Feature: Let users to search datasets and code snippets by name, and import it to their code.
+    Feature: Let users to search code snippets by name, and import it to their code.
 
     Sprint: 3
 
-- Story: User wants to import and use dataset and code snippets in their algorithms
+- Story: User wants to import and use code snippets in their algorithms
 
     Feature: Let users to search datasets and code snippets by name, and import it to their code.
 
