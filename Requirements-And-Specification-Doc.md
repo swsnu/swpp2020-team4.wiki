@@ -572,6 +572,46 @@ error, value error and type error
 
 **Story 5.**
 
+**Feature:** Import the algorithm snippet
+
+**Actors:** Customer (quant engineer)
+
+**Sprint:** 4th
+
+**Scenario:** 
+
+```
+i. Customer hits 'import-button' and import modal appears
+ii. When the user selects one of snippet and press 'import-icon-button',
+Then name, description and code of the snippet fills in corresponding type of snippet writing section.
+```
+
+**Preconditions:** 
+
+```
+User has entered 'code-writing' page
+```
+
+**Acceptance Tests:**
+
+```
+Feature: Import the algorithm snippet
+	As a quant engineer who wants to import the algorithm snippet,
+	I want to import the algorithm snippet that I liked or I made
+
+Background:
+		Given the customer has logged in
+    And is on 'code-writing' page
+
+Scenario:
+		When user hits the import button 
+		Then a modal containing list of snippets user liked or made appears
+                Then user hits the import icon button
+                Then name, description and code of the snippet fills in corresponding type of snippet writing section
+```
+
+**Story 6.**
+
 **Feature:** Submit the algorithm snippet
 
 **Actors:** Customer (quant engineer)
@@ -585,6 +625,7 @@ i. Customer hits 'submit-button' after validation succeeded
 ii. When the submission completes, message saying "Submission Success" shows up under the 
 submit-button. 
 ```
+
 
 **Preconditions:** 
 
@@ -634,12 +675,6 @@ Future Stories
     Feature: Let users to search code snippets by name, and import it to their code.
 
     Sprint: 3
-
-- Story: User wants to import and use code snippets in their algorithms
-
-    Feature: Let users to search datasets and code snippets by name, and import it to their code.
-
-    Sprint: 4
 
 - Story: User will get their algorithms optimized
 
